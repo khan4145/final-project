@@ -1,0 +1,39 @@
+import os
+from setuptools import find_packages, setup
+
+package_name = 'controllers'
+
+setup(
+    name=package_name,
+    version='0.0.0',
+    packages=find_packages(exclude=['test']),
+    data_files=[
+        ('share/ament_index/resource_index/packages',
+            ['resource/' + package_name]),
+        ('share/' + package_name, ['package.xml']),
+        (os.path.join('share', package_name, 'waypoints'),
+            ['waypoints/Catalunya_centerline.csv']),
+    ],
+    install_requires=['setuptools'],
+    zip_safe=True,
+    maintainer='israel',
+    maintainer_email='israel@todo.todo',
+    description='TODO: Package description',
+    license='TODO: License declaration',
+    tests_require=['pytest'],
+    entry_points={
+        'console_scripts': [
+            'pid_controller_node = controllers.pid_controller_node:main',
+            'ttc_node = controllers.ttc_node:main',
+            'pid_node = controllers.pid_node:main',
+            'gap_node = controllers.gap_node:main',
+            'ego_fast_gap_node = controllers.ego_fast_gap_node:main',
+            'opp_normal_driver_node = controllers.opp_normal_driver_node:main',
+            'multi_agent_normal_driver_node = controllers.multi_agent_normal_driver_node:main',
+            'lap_timer_node = controllers.lap_timer_node:main',
+            'purepursuit_node = controllers.purepursuit_node:main',
+            'rrt_node = controllers.rrt_node:main',
+            'mpc_node = controllers.mpc_node:main',
+        ],
+    },
+)

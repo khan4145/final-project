@@ -1,0 +1,18 @@
+bridge:
+  ros__parameters:
+    num_agent: 4
+    agent_names: [ego_racecar, opp_racecar, car3_racecar, car4_racecar]
+    scan_topics: [/scan, /opp_scan, /car3_scan, /car4_scan]
+    drive_topics: [/drive, /opp_drive, /car3_drive, /car4_drive]
+    odom_topics: [/ego_racecar/odom, /opp_racecar/odom, /car3_racecar/odom, /car4_racecar/odom]
+    # Four non-overlapping starting points sampled along the Catalunya centerline.
+    spawn_x: [-10.7473, -0.8253, 8.7201, 8.9608]
+    spawn_y: [-16.6793, -1.5355, 13.5045, 29.1662]
+    spawn_yaw: [0.9965, 0.9944, 0.9917, 2.5536]
+    scan_distance_to_base_link: 0.0
+    scan_fov: 4.7
+    scan_beams: 1080
+    map_path: /home/khan/F1Tenth-Repository/src/f1tenth_gym_ros/maps/Catalunya_map
+    map_img_ext: .png
+    sim_speedup: 1.0
+    kb_teleop: false
